@@ -1,4 +1,8 @@
-package PACKAGE_NAME;
-
 public class ml1 {
+
+    public static void main(String []args){
+
+        DataWindow dataOne= new DataWindow(0.0,1.0,2.0,3.0);
+
+    }
 }

@@ -1,4 +1,76 @@
-package PACKAGE_NAME;
-
 public class DataWindow {
+
+    private final double[] data = new double[4];
+
+    public DataWindow(double a, double b, double c, double d) {
+        data[0] = a;
+        data[1] = b;
+        data[2] = c;
+        data[3] = d;
+    }
+
+    public double[] getData() {
+        return data.clone();
+    }
+
+    public double getRmseOfData(DataWindow other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Other DataWindow must not be null.");
+        }
+        if (this.data.length != other.data.length) {
+            throw new IllegalArgumentException("DataWindow lengths must match.");
+        }
+
+        double sumSquaredError = 0.0;
+        for (int i = 0; i < data.length; i++) {
+            double diff = this.data[i] - other.data[i];
+            sumSquaredError += diff * diff;
+        }
+
+        double mse = sumSquaredError / data.length;
+        return Math.sqrt(mse);
+
+    }
+    public double getSlope(DataWindow other){
+        if(other==null){
+            throw new IllegalArgumentException("other DataWindow must not be null");
+        }
+        if(this.data.length!=other.data.length){
+            throw new IllegalArgumentException("DataWindows must have same length");
+        }
+        double avgX= 0;
+        double avgY=0;
+        for(int i=0;i<data.length;i++){
+            avgX+=this.data[i];
+            avgY+=other.data[i];
+        }
+        avgX/=this.data.length;
+        avgY/=other.data.length;
+
+        double sumNumeratorSlope=0.0;
+        double sumDenominatorSlope=0.0;
+        for (int i=0; i<data.length;i++){
+            double dx= this.data[i]-avgX;
+            double dy= other.data[i]-avgY;
+             sumNumeratorSlope+= dx*dy;
+             sumDenominatorSlope+= dx*dx;
+        }
+        return sumNumeratorSlope/sumDenominatorSlope;
+
+    }
+    public double getIntercept(DataWindow other){
+        if (other==null){
+            throw new IllegalArgumentException("Other DataWindow must not be null.");
+        }
+        if(this.data.length!=other.data.length){
+            throw new IllegalArgumentException("DataWindow lengths must match");
+        }
+        double avgIntercept= 0.0;
+        double slope= this.getSlope(other);
+        for(int i=0; i<data.length;i++){
+            avgIntercept+= other.data[i]-slope*this.data[i];
+        }
+        return avgIntercept/this.data.length;
+
+    }
 }
