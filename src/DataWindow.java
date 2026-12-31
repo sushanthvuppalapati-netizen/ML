@@ -55,6 +55,9 @@ public class DataWindow {
              sumNumeratorSlope+= dx*dy;
              sumDenominatorSlope+= dx*dx;
         }
+        if(sumDenominatorSlope==0){
+            throw new IllegalArgumentException("all X values must not be identical");
+        }
         return sumNumeratorSlope/sumDenominatorSlope;
 
     }
