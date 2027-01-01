@@ -14,13 +14,6 @@ public class DataWindow {
     public void set(int index, double value) {
         data[index] = value; // throws if index is out of bounds
     }
-    public void add(double value) {
-        if (data.length == 0) {
-            throw new IllegalStateException("Window has no capacity.");
-        }
-        System.arraycopy(data, 1, data, 0, data.length - 1);
-        data[data.length - 1] = value;
-    }
 
     public double[] getData() {
         return data.clone();
