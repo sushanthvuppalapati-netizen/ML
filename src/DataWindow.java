@@ -107,6 +107,9 @@ public class DataWindow {
             throw new IllegalArgumentException("Output length must mathc DataWindow length");
         }
         double slope= this.getSlope(other);
+        if (slope == 0.0) {
+            throw new IllegalArgumentException("Cannot predict input when slope is zero.");
+        }
         double intercept= this.getIntercept(other);
         double[] input= new double[this.data.length];
         for(int i=0; i<this.data.length;i++){
