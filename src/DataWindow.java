@@ -79,4 +79,21 @@ public class DataWindow {
         return avgIntercept/this.data.length;
 
     }
+    public double[] predictOutput(DataWindow other, double[] input){
+        if (input == null) {
+            throw new IllegalArgumentException("Input array must not be null.");
+        }
+        if (input.length != this.data.length) {
+            throw new IllegalArgumentException("Input length must match DataWindow length.");
+        }
+
+        double slope= this.getSlope(other);
+        double intercept= this.getIntercept(other);
+        double[] output= new double[input.length];
+
+        for(int i=0; i<data.length;i++){
+            output[i]=slope*input[i]+intercept;
+        }
+        return output;
+    }
 }
