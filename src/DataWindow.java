@@ -97,6 +97,9 @@ public class DataWindow {
         return output;
     }
     public double[] predictInput(DataWindow other, double[] output){
+        if(other==null){
+            throw new IllegalArgumentException("Other DataWindow must not be null");
+        }
         if(output==null){
             throw new IllegalArgumentException("Output array must not be null");
         }
