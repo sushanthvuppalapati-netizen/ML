@@ -1,17 +1,18 @@
 public class DataWindow {
 
-    private final int dataLen;
     private final double[] data;
 
     public DataWindow(int length) {
         if (length <= 0) {
-            throw new IllegalArgumentException("Window length must be non-negative.");
+            throw new IllegalArgumentException("Window length must be positive.");
         }
-        this.dataLen = length;
         this.data = new double[length];
 
     }
     public void set(int index, double value) {
+        if (!Double.isFinite(value)) {
+            throw new IllegalArgumentException("Value must be finite.");
+        }
         data[index] = value; // throws if index is out of bounds
     }
 
@@ -37,12 +38,22 @@ public class DataWindow {
         return Math.sqrt(mse);
 
     }
+    private static boolean isConstant(double[] a) {
+        for (double v : a) if (v != a[0]) return false;
+        return true;
+    }
     public double getSlope(DataWindow other){
         if(other==null){
             throw new IllegalArgumentException("other DataWindow must not be null");
         }
         if(this.data.length!=other.data.length){
             throw new IllegalArgumentException("DataWindows must have same length");
+        }
+        if (isConstant(this.data)) {
+            throw new IllegalArgumentException("All X values must not be identical.");
+        }
+        if (isConstant(other.data)) {
+            return 0.0;
         }
         double avgX= 0;
         double avgY=0;
@@ -86,15 +97,15 @@ public class DataWindow {
         if (input == null) {
             throw new IllegalArgumentException("Input array must not be null.");
         }
-        if (input.length != this.data.length) {
-            throw new IllegalArgumentException("Input length must match DataWindow length.");
+        if (input.length == 0) {
+            throw new IllegalArgumentException("Input array must not be empty.");
         }
 
         double slope= this.getSlope(other);
         double intercept= this.getIntercept(other);
         double[] output= new double[input.length];
 
-        for(int i=0; i<data.length;i++){
+        for(int i=0; i<input.length;i++){
             output[i]=slope*input[i]+intercept;
         }
         return output;
@@ -103,19 +114,17 @@ public class DataWindow {
         if(other==null){
             throw new IllegalArgumentException("Other DataWindow must not be null");
         }
-        if(output==null){
-            throw new IllegalArgumentException("Output array must not be null");
+        if (output == null || output.length == 0) {
+            throw new IllegalArgumentException("Output array must not be null or empty.");
         }
-        if(output.length!=this.data.length){
-            throw new IllegalArgumentException("Output length must mathc DataWindow length");
-        }
+
         double slope= this.getSlope(other);
         if (slope == 0.0) {
             throw new IllegalArgumentException("Cannot predict input when slope is zero.");
         }
         double intercept= this.getIntercept(other);
-        double[] input= new double[this.data.length];
-        for(int i=0; i<this.data.length;i++){
+        double[] input= new double[output.length];
+        for(int i=0; i<output.length;i++){
             input[i]= (output[i]-intercept)/slope;
         }
         return input;
