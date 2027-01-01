@@ -4,7 +4,7 @@ public class DataWindow {
     private final double[] data;
 
     public DataWindow(int length) {
-        if (length < 0) {
+        if (length <= 0) {
             throw new IllegalArgumentException("Window length must be non-negative.");
         }
         this.dataLen = length;
