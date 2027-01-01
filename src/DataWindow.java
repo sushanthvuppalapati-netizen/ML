@@ -96,4 +96,19 @@ public class DataWindow {
         }
         return output;
     }
+    public double[] predictInput(DataWindow other, double[] output){
+        if(output==null){
+            throw new IllegalArgumentException("Output array must not be null");
+        }
+        if(output.length!=this.data.length){
+            throw new IllegalArgumentException("Output length must mathc DataWindow length");
+        }
+        double slope= this.getSlope(other);
+        double intercept= this.getIntercept(other);
+        double[] input= new double[this.data.length];
+        for(int i=0; i<this.data.length;i++){
+            input[i]= (output[i]-intercept)/slope;
+        }
+        return input;
+    }
 }
