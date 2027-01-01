@@ -1,12 +1,15 @@
 public class DataWindow {
 
-    private final double[] data = new double[4];
+    private final int dataLen;
+    private final double[] data;
 
-    public DataWindow(double a, double b, double c, double d) {
-        data[0] = a;
-        data[1] = b;
-        data[2] = c;
-        data[3] = d;
+    public DataWindow(int length) {
+        if (length < 0) {
+            throw new IllegalArgumentException("Window length must be non-negative.");
+        }
+        this.dataLen = length;
+        this.data = new double[length];
+
     }
 
     public double[] getData() {
